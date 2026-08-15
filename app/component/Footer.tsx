@@ -301,7 +301,7 @@ export default function Footer() {
                 sm:text-base
                 "
               >
-                Ahmedabad, India
+                C - 821 Siddhivinayak Tower Makarba , Ahmedabad , India 
               </a>
 
               <a
