@@ -181,7 +181,7 @@ export default function ContactPage() {
                 break-all
                 ">
 
-                  hello@brandbazzar.com
+                  brandbazzar.services@gmail.com
 
                 </h3>
 
@@ -209,7 +209,7 @@ export default function ContactPage() {
                 font-semibold
                 ">
 
-                  +91 99999 99999
+                  +91 9213657360
 
                 </h3>
 

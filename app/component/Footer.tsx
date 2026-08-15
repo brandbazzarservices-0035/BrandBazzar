@@ -287,7 +287,7 @@ export default function Footer() {
                 sm:text-base
                 "
               >
-                hello@brandbazzar.com
+                brandbazzar.services@gmail.com
               </a>
 
               <a
@@ -315,7 +315,7 @@ export default function Footer() {
                 sm:text-base
                 "
               >
-                +91 99999 99999
+                +91 9213657360
               </a>
 
             </div>
