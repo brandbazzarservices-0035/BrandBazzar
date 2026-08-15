@@ -5,10 +5,24 @@ import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import Link from "next/link";
 
+const NAV_LINKS = [
+  { name: "Home", link: "/" },
+  { name: "Services", link: "/service" },
+  { name: "Work", link: "/work" },
+];
+
+const MORE_LINKS = [
+  { name: "Privacy Policy", link: "/privacy-policy" },
+  { name: "Refund Policy", link: "/refund-policy" },
+  { name: "Terms & Condition", link: "/terms-condition" },
+  { name: "Contact", link: "/contact" },
+];
+
 export default function Navbar() {
 
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
   /* ACTIVE PAGE */
   const [activePage, setActivePage] = useState("");
@@ -29,6 +43,12 @@ export default function Navbar() {
     }
 
   }, [open]);
+
+  /* CLOSE MOBILE MENU ON ROUTE-LIKE ACTION */
+  const closeMobileMenu = () => {
+    setOpen(false);
+    setMobileMoreOpen(false);
+  };
 
   return (
 
@@ -79,32 +99,33 @@ export default function Navbar() {
       ">
 
         {/* LOGO */}
-       <Link
-  href="/"
-  className="
-  relative
-  z-[100]
-  flex
-  items-center
-  "
->
+        <Link
+          href="/"
+          className="
+          relative
+          z-[100]
+          flex
+          items-center
+          "
+        >
 
-  <img
-  src="/logo.svg"
-  alt="BrandBazzar Logo"
-  className="
-   h-[38px]
-    sm:h-[42px]
-    md:h-[70px]
-    w-[220px]
-    sm:w-[280px]
-    md:w-[380px]
-    lg:w-[250px]
-    object-contain
-  "
-/>
+          <img
+            src="/logo.svg"
+            alt="BrandBazzar Logo"
+            className="
+            h-[34px]
+            w-[190px]
+            sm:h-[40px]
+            sm:w-[240px]
+            md:h-[56px]
+            md:w-[300px]
+            lg:h-[64px]
+            lg:w-[340px]
+            object-contain
+            "
+          />
 
-</Link>
+        </Link>
 
         {/* DESKTOP NAV */}
         <div className="
@@ -118,56 +139,26 @@ export default function Navbar() {
         text-white/70
         ">
 
-          {/* HOME */}
-          <Link
-            href="/"
-            className={`
-            transition
-            duration-300
-            hover:text-purple-400
+          {NAV_LINKS.map((item) => (
 
-            ${activePage === "/"
-              ? "text-purple-400"
-              : "text-white/70"
-            }
-            `}
-          >
-            Home
-          </Link>
+            <Link
+              key={item.name}
+              href={item.link}
+              className={`
+              transition
+              duration-300
+              hover:text-purple-400
 
-          {/* SERVICES */}
-          <Link
-            href="/service"
-            className={`
-            transition
-            duration-300
-            hover:text-purple-400
+              ${activePage === item.link
+                ? "text-purple-400"
+                : "text-white/70"
+              }
+              `}
+            >
+              {item.name}
+            </Link>
 
-            ${activePage === "/service"
-              ? "text-purple-400"
-              : "text-white/70"
-            }
-            `}
-          >
-            Services
-          </Link>
-
-          {/* WORK */}
-          <Link
-            href="/work"
-            className={`
-            transition
-            duration-300
-            hover:text-purple-400
-
-            ${activePage === "/work"
-              ? "text-purple-400"
-              : "text-white/70"
-            }
-            `}
-          >
-            Work
-          </Link>
+          ))}
 
           {/* MORE */}
           <div className="relative">
@@ -185,10 +176,7 @@ export default function Navbar() {
               hover:text-purple-400
 
               ${
-                activePage === "/privacy-policy" ||
-                activePage === "/refund-policy" ||
-                activePage === "/terms-condition" ||
-                activePage === "/contact"
+                MORE_LINKS.some((item) => item.link === activePage)
 
                 ? "text-purple-400"
 
@@ -255,28 +243,12 @@ export default function Navbar() {
 
                 >
 
-                  {[
-                    {
-                      name: "Privacy Policy",
-                      link: "/privacy-policy",
-                    },
-                    {
-                      name: "Refund Policy",
-                      link: "/refund-policy",
-                    },
-                    {
-                      name: "Terms & Condition",
-                      link: "/terms-condition",
-                    },
-                    {
-                      name: "Contact",
-                      link: "/contact",
-                    },
-                  ].map((item) => (
+                  {MORE_LINKS.map((item) => (
 
                     <Link
                       key={item.name}
                       href={item.link}
+                      onClick={() => setMoreOpen(false)}
                       className="
                       px-5
                       py-4
@@ -321,13 +293,15 @@ export default function Navbar() {
           shadow-[0_0_30px_rgba(168,85,247,0.2)]
           "
         >
-          Let’s Talk
+          Let&apos;s Talk
         </button>
 
         {/* MOBILE BUTTON */}
         <button
 
           onClick={() => setOpen(!open)}
+
+          aria-label="Toggle menu"
 
           className="
           lg:hidden
@@ -351,13 +325,234 @@ export default function Navbar() {
 
           <AnimatePresence mode="wait">
 
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? (
+              <motion.span
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <X size={20} />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="menu"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Menu size={20} />
+              </motion.span>
+            )}
 
           </AnimatePresence>
 
         </button>
 
       </div>
+
+      {/* MOBILE MENU PANEL */}
+      <AnimatePresence>
+
+        {open && (
+
+          <motion.div
+
+            initial={{
+              opacity: 0,
+              height: 0,
+            }}
+
+            animate={{
+              opacity: 1,
+              height: "auto",
+            }}
+
+            exit={{
+              opacity: 0,
+              height: 0,
+            }}
+
+            transition={{
+              duration: 0.35,
+              ease: "easeInOut",
+            }}
+
+            className="
+            lg:hidden
+            overflow-hidden
+            border-t
+            border-purple-500/10
+            bg-[#0b0010]/95
+            backdrop-blur-2xl
+            "
+
+          >
+
+            <div
+              className="
+              px-5
+              sm:px-7
+              py-6
+              flex
+              flex-col
+              gap-2
+              max-h-[calc(100vh-72px)]
+              overflow-y-auto
+              "
+            >
+
+              {NAV_LINKS.map((item) => (
+
+                <Link
+                  key={item.name}
+                  href={item.link}
+                  onClick={closeMobileMenu}
+                  className={`
+                  px-4
+                  py-4
+                  rounded-2xl
+                  uppercase
+                  text-[13px]
+                  tracking-[0.18em]
+                  transition
+                  duration-300
+
+                  ${activePage === item.link
+                    ? "text-purple-300 bg-purple-500/10"
+                    : "text-white/70 hover:bg-purple-500/10 hover:text-purple-300"
+                  }
+                  `}
+                >
+                  {item.name}
+                </Link>
+
+              ))}
+
+              {/* MOBILE MORE ACCORDION */}
+              <div>
+
+                <button
+
+                  onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
+
+                  className={`
+                  w-full
+                  flex
+                  items-center
+                  justify-between
+                  px-4
+                  py-4
+                  rounded-2xl
+                  uppercase
+                  text-[13px]
+                  tracking-[0.18em]
+                  transition
+                  duration-300
+
+                  ${
+                    MORE_LINKS.some((item) => item.link === activePage)
+                    ? "text-purple-300 bg-purple-500/10"
+                    : "text-white/70 hover:bg-purple-500/10 hover:text-purple-300"
+                  }
+                  `}
+
+                >
+
+                  More
+
+                  <ChevronDown
+                    size={16}
+                    className={`
+                    transition
+                    duration-300
+                    ${mobileMoreOpen ? "rotate-180" : ""}
+                    `}
+                  />
+
+                </button>
+
+                <AnimatePresence>
+
+                  {mobileMoreOpen && (
+
+                    <motion.div
+
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.25 }}
+
+                      className="
+                      overflow-hidden
+                      flex
+                      flex-col
+                      gap-1
+                      pl-3
+                      "
+
+                    >
+
+                      {MORE_LINKS.map((item) => (
+
+                        <Link
+                          key={item.name}
+                          href={item.link}
+                          onClick={closeMobileMenu}
+                          className="
+                          px-4
+                          py-3
+                          rounded-2xl
+                          text-[13px]
+                          text-white/60
+                          hover:bg-purple-500/10
+                          hover:text-purple-300
+                          transition
+                          "
+                        >
+                          {item.name}
+                        </Link>
+
+                      ))}
+
+                    </motion.div>
+
+                  )}
+
+                </AnimatePresence>
+
+              </div>
+
+              {/* MOBILE CTA BUTTON */}
+              <button
+                onClick={closeMobileMenu}
+                className="
+                mt-3
+                w-full
+                h-[52px]
+                rounded-full
+                border
+                border-purple-500/20
+                bg-purple-500/10
+                hover:bg-purple-600
+                text-white
+                transition
+                duration-300
+                shadow-[0_0_30px_rgba(168,85,247,0.2)]
+                "
+              >
+                Let&apos;s Talk
+              </button>
+
+            </div>
+
+          </motion.div>
+
+        )}
+
+      </AnimatePresence>
 
     </motion.nav>
 
